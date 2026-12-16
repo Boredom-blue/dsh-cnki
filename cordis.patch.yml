@@ -21,6 +21,7 @@
           - --transport
           - stdio
         startupTimeoutMs: 180000
+        toolCallTimeoutMs: 180000
         failOnStartupError: false
 
     - id: dsh-cnki
