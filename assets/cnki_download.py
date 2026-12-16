@@ -86,7 +86,18 @@ def download_one(ctx, url: str, prefer: str, wait_login: int, delay: float) -> d
     el.click(force=True)
     page.wait_for_timeout(1200)
 
-    first_login = [pg for pg in ctx.pages if LOGIN_HOST in (pg.url or "")]
+    # The login page can open as a new tab that needs a moment to navigate; poll for
+    # it (or for the current tab moving to login) before deciding nobody is signing in.
+    first_login = []
+    login_deadline = time.time() + 15
+    while time.time() < login_deadline and not captured:
+        first_login = [pg for pg in ctx.pages if LOGIN_HOST in (pg.url or "")]
+        if not first_login and LOGIN_HOST in (page.url or ""):
+            first_login = [page]
+        if first_login:
+            break
+        page.wait_for_timeout(500)
+
     if first_login and not captured:
         result["login_required"] = True
         # The login page opens as a background tab in the same window; bring it forward.

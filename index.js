@@ -44,7 +44,7 @@ function runProcess(command, args, options = {}) {
       child = spawn(command, args, {
         stdio: ['ignore', 'pipe', 'pipe'],
         windowsHide: true,
-        env: process.env,
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
       })
     } catch (error) {
       resolve({ code: -1, stdout: '', stderr: String(error) })
