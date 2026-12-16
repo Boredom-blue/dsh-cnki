@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "知网文献检索与下载",
+    "description": "接入中国知网（CNKI）：通过 cnki-mcp MCP 服务检索文献、读取题录与摘要，并用你自己的知网登录态下载全文 PDF/CAJ。需要 PATH 上有 uv，首次用 login 工具登录一次。",
+    "detail": "docs/DETAIL.md"
+  }
+}

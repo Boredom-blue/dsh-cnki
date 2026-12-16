@@ -1,0 +1,51 @@
+{
+  "name": "dsh-cnki",
+  "version": "0.1.0",
+  "description": "CNKI (中国知网) literature search and full-text download for DeepSeek Harness: mounts the cnki-mcp MCP server and adds cnki_download / cnki_setup tools.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cnki",
+    "知网",
+    "literature",
+    "academic",
+    "mcp"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Boredom-blue/dsh-cnki.git"
+  },
+  "homepage": "https://github.com/Boredom-blue/dsh-cnki#readme",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1"
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

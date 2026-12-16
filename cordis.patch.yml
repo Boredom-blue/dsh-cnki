@@ -1,0 +1,28 @@
+# dsh-cnki bundle patch
+#
+# 1. Mounts the upstream cnki-mcp MCP server over stdio (started by uvx):
+#    tools appear as mcp__cnki__login / logout / easy-search / advanced-search /
+#    get-info-from-url / get-info-by-detail / search-issn / list-journal ...
+#    cnki-mcp lives at https://github.com/SepineTam/cnki-mcp and on PyPI as cnki-mcp.
+# 2. Mounts this package's Host plugin: cnki_download and cnki_setup.
+#
+# The MCP entry is intentionally failOnStartupError: false — without uv/uvx installed
+# the rest of DSH still starts; cnki_setup reports what is missing.
+- insert:
+    - id: dsh-cnki-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: cnki
+        transport: stdio
+        command: uvx
+        args:
+          - cnki-mcp
+          - serve
+          - --transport
+          - stdio
+        startupTimeoutMs: 180000
+        failOnStartupError: false
+
+    - id: dsh-cnki
+      name: dsh-cnki
+      config: {}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CNKI literature",
+    "description": "Search CNKI (中国知网) articles and read their metadata through the cnki-mcp MCP server, and download full-text PDF/CAJ files with your own CNKI login. Requires uv on PATH and one login through the login tool.",
+    "detail": "docs/DETAIL.md"
+  }
+}

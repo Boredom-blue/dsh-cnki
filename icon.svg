@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="CNKI literature">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d2453c"/>
+      <stop offset="1" stop-color="#8e1f1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <path d="M20 44c10-6 22-6 34 0v46c-12-6-24-6-34 0z" fill="#fff" opacity="0.96"/>
+  <path d="M108 44c-10-6-22-6-34 0v46c12-6 24-6 34 0z" fill="#fff" opacity="0.88"/>
+  <circle cx="84" cy="76" r="15" fill="none" stroke="#fff" stroke-width="7"/>
+  <path d="M95 87l10 10" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>
